@@ -17,7 +17,7 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
   .wrap{display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:20px;padding:20px;max-width:1700px;margin:0 auto}
-  @media(max-width:900px){.wrap{grid-template-columns:1fr;padding:12px;gap:12px}.stage{position:static;order:-1}h1{font-size:18px}input,select{font-size:16px}#save{position:sticky;bottom:8px;z-index:2}}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr;padding:12px;gap:12px}.stage{position:static;order:-1}h1{font-size:18px}.wrap h1{margin-top:var(--h1top,14px)}input,select{font-size:16px}#save{position:sticky;bottom:8px;z-index:2}}
   h1{font-size:20px;margin:0 0 14px;font-weight:600}
   fieldset{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 14px;padding:12px 14px 14px}
   legend{padding:0 6px;color:var(--acc2);font-weight:600}
@@ -33,6 +33,10 @@
   .chips button{width:auto;padding:4px 10px;cursor:pointer}
   .chk{display:flex;align-items:center;font-size:13px;color:var(--ink);margin-top:10px}
   details{margin-top:10px}
+  details.box{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 14px;padding:12px 14px}
+  details.box[open]{padding-bottom:14px}
+  summary.boxsum{color:var(--acc2);font-weight:600;font-size:15px;list-style-position:inside}
+  summary.boxsum span{color:var(--mute);font-weight:400;font-size:13px}
   summary{cursor:pointer;color:var(--mute);font-size:13px}
   button{cursor:pointer}
   button:hover{border-color:var(--acc2)}
@@ -59,12 +63,10 @@
       <label for="perc">Időtartam</label>
       <input id="perc" class="big" autocomplete="off">
       <div class="chips" id="percchips"></div>
-      <label for="datum">Dátum (a fájlnévhez)</label>
-      <input id="datum" type="date">
     </fieldset>
 
-    <fieldset>
-      <legend>Betűtípus</legend>
+    <details class="box" id="settings">
+      <summary class="boxsum">Beállítások <span>(betűtípus, méret, dátum)</span></summary>
       <label for="font">Betűtípus (név és időtartam)</label>
       <input id="font" list="fontlist" autocomplete="off">
       <datalist id="fontlist"></datalist>
@@ -96,13 +98,15 @@
         <input id="fontP" list="fontlist" autocomplete="off">
       </details>
       <div class="chips"><button class="sm" id="reset" type="button">Eredeti PSD-beállítások visszaállítása</button></div>
-    </fieldset>
+      <label style="margin-top:14px" for="datum">Dátum (a fájlnévhez)</label>
+      <input id="datum" type="date">
+    </details>
 
     <fieldset>
       <legend>Mentés</legend>
-      <div id="fname"></div>
+      <div><button id="save" type="button">JPG mentése</button></div>
+      <div id="fname" style="margin-top:10px"></div>
       <div class="note">3750 × 2500 px JPG, kb. 1 MB (legfeljebb 2 MB)</div>
-      <div style="margin-top:10px"><button id="save" type="button">JPG mentése</button></div>
       <div class="note" id="savestate"></div>
     </fieldset>
   </div>
